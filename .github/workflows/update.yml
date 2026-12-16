@@ -4,7 +4,7 @@ on:
   schedule:
     # 17:05 UTC = 00:05 sáng giờ Việt Nam mỗi ngày
     - cron: '5 17 * * *'
-  workflow_dispatch: # Cho phép bấm chạy tay để test ngay lập tức
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -27,9 +27,9 @@ jobs:
       - name: Download Vietnamese Fonts
         run: |
           mkdir -p fonts
-          curl -sL https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-Bold.ttf -o fonts/BeVietnamPro-Bold.ttf
-          curl -sL https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-SemiBold.ttf -o fonts/BeVietnamPro-SemiBold.ttf
-          curl -sL https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-Regular.ttf -o fonts/BeVietnamPro-Regular.ttf
+          curl -fsSL https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-Bold.ttf -o fonts/BeVietnamPro-Bold.ttf
+          curl -fsSL https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-SemiBold.ttf -o fonts/BeVietnamPro-SemiBold.ttf
+          curl -fsSL https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-Regular.ttf -o fonts/BeVietnamPro-Regular.ttf
 
       - name: Generate Wallpaper
         run: python generate_wallpaper.py
@@ -38,6 +38,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add wallpaper.png
+          git add wallpaper.jpg
           git commit -m "Update daily wallpaper" || exit 0
           git push
